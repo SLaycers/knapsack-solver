@@ -844,6 +844,301 @@
       border-top: 1px dashed var(--rule);
     }
 
+    /* ============ GA FULL TRACE ============ */
+    /* Outer wrapper, same look as calc-details for consistency */
+    .ga-trace {
+      margin-top: 12px;
+      border: 1px solid var(--rule-light);
+      background: var(--paper-raised);
+    }
+
+    .ga-trace > summary {
+      padding: 8px 14px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      user-select: none;
+      list-style: none;
+      position: relative;
+    }
+
+    .ga-trace > summary::-webkit-details-marker { display: none; }
+
+    .ga-trace > summary::before {
+      content: '▸';
+      display: inline-block;
+      margin-right: 8px;
+      color: var(--ink-light);
+      transition: transform 0.15s;
+    }
+
+    .ga-trace[open] > summary::before { transform: rotate(90deg); }
+
+    .ga-trace > summary:hover {
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+
+    .ga-trace-body {
+      padding: 14px 16px 18px;
+      border-top: 1px solid var(--rule-light);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .trace-header p {
+      margin: 4px 0;
+    }
+
+    .trace-note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-style: italic;
+      margin-top: 8px !important;
+    }
+
+    /* One generation block */
+    .trace-gen {
+      margin: 10px 0;
+      border: 1px solid var(--rule-light);
+      background: var(--paper);
+    }
+
+    .trace-gen > summary {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      user-select: none;
+      list-style: none;
+      background: rgba(28, 28, 28, 0.02);
+    }
+
+    .trace-gen > summary::-webkit-details-marker { display: none; }
+
+    .trace-gen > summary::before {
+      content: '▸';
+      display: inline-block;
+      margin-right: 8px;
+      color: var(--ink-light);
+      transition: transform 0.15s;
+    }
+
+    .trace-gen[open] > summary::before { transform: rotate(90deg); }
+
+    .trace-gen > summary:hover {
+      background: var(--gold-soft);
+    }
+
+    .trace-gen-body {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .trace-section {
+      margin: 12px 0;
+    }
+
+    .trace-section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    /* Population evaluation table */
+    .trace-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .trace-table thead th {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1.5px solid var(--rule);
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .trace-table tbody td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .trace-table .num { text-align: right; }
+    .trace-table .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .trace-ok { color: #1a7a3e; font-size: 11px; }
+    .trace-bad { color: #b8332b; font-size: 11px; }
+    .trace-star { color: #b88a1a; font-weight: bold; }
+
+    .trace-badge {
+      display: inline-block;
+      background: #b88a1a;
+      color: var(--paper);
+      padding: 1px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Operations log */
+    .trace-ops {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      counter-reset: opcounter;
+    }
+
+    .trace-op {
+      counter-increment: opcounter;
+      margin: 8px 0;
+      padding: 10px 12px;
+      border: 1px solid var(--rule-light);
+      background: var(--paper);
+      position: relative;
+    }
+
+    .trace-op::before {
+      content: counter(opcounter);
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 20px;
+      height: 20px;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 50%;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trace-op-elitism {
+      background: rgba(184, 138, 26, 0.05);
+      border-color: rgba(184, 138, 26, 0.3);
+    }
+
+    .trace-op-label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .trace-op-breed .trace-op-label {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .trace-substep {
+      margin: 6px 0;
+      padding-left: 6px;
+    }
+
+    .trace-substep ul {
+      margin: 4px 0 6px 16px;
+      padding: 0;
+      font-size: 12.5px;
+    }
+
+    .trace-substep ul li {
+      margin: 2px 0;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .trace-arrow {
+      color: #1a7a3e;
+      font-weight: 600;
+    }
+
+    .trace-mut {
+      color: #b8332b;
+      font-weight: 600;
+    }
+
+    /* ============ TRACE PAGINATION ============ */
+    .trace-warn {
+      padding: 10px 14px;
+      background: rgba(184, 138, 26, 0.1);
+      border-left: 3px solid #b88a1a;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .trace-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule-light);
+      margin-bottom: 12px;
+    }
+
+    .trace-pager-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .trace-pager-buttons {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .trace-page-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      font-family: var(--mono);
+      transition: all 0.1s;
+    }
+
+    .trace-page-btn:hover {
+      background: var(--gold-soft);
+    }
+
+    .trace-page-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .trace-jump-input {
+      width: 80px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-family: var(--mono);
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
     .calc-line.check-ok {
       color: var(--ok);
       margin-top: 6px;
@@ -1532,23 +1827,125 @@ class GeneticKnapsack {
     }
     return ch;
   }
+  // Modified versions that record what they did, for the detailed trace
+  tournamentTrace() {
+    const iA = Math.floor(Math.random() * this.popSize);
+    const iB = Math.floor(Math.random() * this.popSize);
+    const a = this.population[iA];
+    const b = this.population[iB];
+    const fA = this.fit(a);
+    const fB = this.fit(b);
+    const winnerIdx = fA >= fB ? iA : iB;
+    return {
+      candidateA: { idx: iA, ch: [...a], f: fA },
+      candidateB: { idx: iB, ch: [...b], f: fB },
+      winnerIdx,
+      winner: [...this.population[winnerIdx]],
+    };
+  }
+
+  crossoverTrace(p1, p2) {
+    if (p1.length <= 1) {
+      return {
+        cut: 0,
+        children: [[...p1], [...p2]],
+        note: 'Pas de croisement (chromosome trop court)'
+      };
+    }
+    const cut = Math.floor(p1.length / 2);
+    const c1 = [...p1.slice(0, cut), ...p2.slice(cut)];
+    const c2 = [...p2.slice(0, cut), ...p1.slice(cut)];
+    return { cut, children: [c1, c2], note: null };
+  }
+
+  mutateTrace(ch) {
+    const roll = Math.random();
+    if (roll < this.mutRate) {
+      const i = Math.floor(Math.random() * ch.length);
+      const before = ch[i];
+      const after = Math.floor(Math.random() * (this.stockCeil[i] + 1));
+      ch[i] = after;
+      return { mutated: true, gene: i, before, after, roll: roll.toFixed(3) };
+    }
+    return { mutated: false, roll: roll.toFixed(3) };
+  }
+
   step(gen) {
-    const ev = this.population.map(ch => ({ ch, f: this.fit(ch) }));
+    // Snapshot: evaluate current population
+    const ev = this.population.map((ch, i) => ({
+      idx: i,
+      ch: [...ch],
+      f: this.fit(ch),
+      w: totalWeight(this.items, ch),
+      v: totalValue(this.items, ch),
+      valid: totalWeight(this.items, ch) <= this.maxW,
+    }));
     ev.sort((a, b) => b.f - a.f);
     const bestF = ev[0].f;
     const avgF = ev.reduce((s, e) => s + e.f, 0) / ev.length;
-    this.history.push({ gen, best: bestF, avg: avgF });
-    if (!this.bestEver || bestF > this.bestEver.f) {
+
+    // Track new best ever
+    const wasBestImproved = !this.bestEver || bestF > this.bestEver.f;
+    if (wasBestImproved) {
       this.bestEver = { ch: [...ev[0].ch], f: bestF, gen };
     }
+
+    // Build new population while recording every operation
+    const operations = [];
     const np = [];
-    for (let i = 0; i < this.elitism && i < ev.length; i++) np.push([...ev[i].ch]);
-    while (np.length < this.popSize) {
-      const [c1, c2] = this.crossover(this.tournament(), this.tournament());
-      this.mutate(c1); this.mutate(c2);
-      np.push(c1);
-      if (np.length < this.popSize) np.push(c2);
+
+    // 1) Elitism: copy top N best individuals untouched
+    const eliteCount = Math.min(this.elitism, ev.length);
+    for (let i = 0; i < eliteCount; i++) {
+      np.push([...ev[i].ch]);
+      operations.push({
+        type: 'elitism',
+        rank: i + 1,
+        ch: [...ev[i].ch],
+        f: ev[i].f,
+      });
     }
+
+    // 2) Fill the rest with crossover + mutation
+    while (np.length < this.popSize) {
+      const tA = this.tournamentTrace();
+      const tB = this.tournamentTrace();
+      const cross = this.crossoverTrace(tA.winner, tB.winner);
+      const child1 = cross.children[0];
+      const child2 = cross.children[1];
+      const mut1 = this.mutateTrace(child1);
+      const mut2 = this.mutateTrace(child2);
+
+      const op = {
+        type: 'breed',
+        tournamentA: tA,
+        tournamentB: tB,
+        crossover: cross,
+        children: [
+          { ch: [...child1], mutation: mut1, f: this.fit(child1), w: totalWeight(this.items, child1), v: totalValue(this.items, child1), kept: true },
+          { ch: [...child2], mutation: mut2, f: this.fit(child2), w: totalWeight(this.items, child2), v: totalValue(this.items, child2), kept: false },
+        ],
+      };
+
+      np.push(child1);
+      if (np.length < this.popSize) {
+        np.push(child2);
+        op.children[1].kept = true;
+      }
+      operations.push(op);
+    }
+
+    this.history.push({
+      gen,
+      best: bestF,
+      avg: avgF,
+      population: ev,            // sorted, fully evaluated
+      operations,                // all selection/crossover/mutation events
+      newBest: wasBestImproved,
+      bestEverF: this.bestEver.f,
+      bestEverCh: [...this.bestEver.ch],
+    });
+
     this.population = np;
   }
 }
@@ -1579,7 +1976,14 @@ async function runGA(items, maxW, variant, params, onProgress) {
     time: t1 - t0,
     optimal: false,
     history: ga.history,
-    foundAtGen: ga.bestEver.gen
+    foundAtGen: ga.bestEver.gen,
+    fullTrace: ga.history,    // alias for clarity in UI rendering
+    gaParams: {
+      popSize: ga.popSize,
+      mutRate: ga.mutRate,
+      elitism: ga.elitism,
+      stockCeil: ga.stockCeil,
+    },
   };
 }
 
@@ -2436,17 +2840,325 @@ function updateLiveGaCard(card, gen, total, ga, items) {
 
 function finalizeLiveGaCard(card, res, items, maxW) {
   card.querySelector('.live-status').textContent = `terminé · ${res.time.toFixed(1)} ms · meilleur trouvé à la génération ${res.foundAtGen + 1}`;
-  // Append the calculation details panel at the bottom of this card
   const units = getUnits();
   const existingDetails = card.querySelector('.calc-details');
   if (existingDetails) existingDetails.remove();
+  const existingTrace = card.querySelector('.ga-trace');
+  if (existingTrace) existingTrace.remove();
+
+  // 1) Final-solution calculation breakdown (existing)
   const details = document.createElement('details');
   details.className = 'calc-details';
   details.innerHTML = `
-    <summary>Détail des calculs</summary>
+    <summary>Détail des calculs (solution finale)</summary>
     <div class="calc-body">${renderCalculationBreakdown(res, items, maxW, units)}</div>
   `;
   card.appendChild(details);
+
+  // 2) Full generation-by-generation trace (new)
+  if (res.fullTrace && res.fullTrace.length > 0) {
+    const traceWrap = document.createElement('details');
+    traceWrap.className = 'ga-trace';
+    traceWrap.innerHTML = `
+      <summary>Déroulé complet de l'algorithme (${res.fullTrace.length} générations)</summary>
+      <div class="ga-trace-body">${renderFullGaTrace(res, items, maxW, units)}</div>
+    `;
+    card.appendChild(traceWrap);
+  }
+}
+
+/**
+ * Render the full step-by-step trace of every generation.
+ * Each generation is rendered as a collapsible <details> block.
+ * For very large runs (>100 generations), pagination is offered.
+ */
+function renderFullGaTrace(res, items, maxW, units) {
+  const trace = res.fullTrace;
+  const params = res.gaParams;
+  const wUnit = units.weightUnit ? ' ' + escapeHtml(units.weightUnit) : '';
+  const vUnit = units.valueUnit ? ' ' + escapeHtml(units.valueUnit) : '';
+
+  // Header explaining the parameters
+  let html = `
+    <div class="trace-header">
+      <p><strong>Paramètres utilisés :</strong> taille population = ${params.popSize},
+      ${trace.length} générations,
+      taux de mutation = ${(params.mutRate * 100).toFixed(1)} %,
+      élitisme = ${params.elitism}.</p>
+      <p><strong>Plafonds par gène (stock max) :</strong> [${params.stockCeil.join(', ')}].</p>
+      <p class="trace-note">Cliquez sur chaque génération pour voir le détail complet : population évaluée, sélections par tournoi, croisements, mutations, et nouvelle population produite. Les 3 premières et la dernière génération sont dépliées par défaut.</p>
+    </div>
+  `;
+
+  // Decide how to render based on size
+  // To keep the page responsive, we cap the number of fully-rendered generations.
+  const MAX_FULL_RENDER = 100;
+
+  if (trace.length <= MAX_FULL_RENDER) {
+    // Small run: render every generation as a collapsible block
+    html += '<div class="trace-generations-list">';
+    for (let i = 0; i < trace.length; i++) {
+      html += renderOneGeneration(trace[i], items, units, params, i, trace.length);
+    }
+    html += '</div>';
+  } else {
+    // Large run: render in pages of 50, with anchors to jump to specific generations
+    html += renderPaginatedTrace(trace, items, units, params);
+  }
+
+  return html;
+}
+
+/**
+ * Render a single generation block (used both directly and inside paginated view).
+ */
+function renderOneGeneration(h, items, units, params, idx, total) {
+  const vUnit = units.valueUnit ? ' ' + escapeHtml(units.valueUnit) : '';
+  const isFirst = idx === 0;
+  const isLast = idx === total - 1;
+  const newBestBadge = h.newBest ? ' <span class="trace-badge">nouveau meilleur !</span>' : '';
+  // For small runs, auto-open the first 3 and the last for convenience.
+  // For paginated views, only auto-open the first of each page (handled by caller).
+  const openAttr = (isFirst || idx < 3 || isLast) ? ' open' : '';
+
+  return `<details class="trace-gen"${openAttr}>
+    <summary><strong>Génération ${h.gen + 1}</strong>
+      — meilleur : ${formatMoney(h.best)}${vUnit},
+      moyen : ${formatMoney(h.avg)}${vUnit}${newBestBadge}</summary>
+    <div class="trace-gen-body">
+      ${renderPopulationTable(h.population, items, units, h.bestEverCh)}
+      ${renderOperations(h.operations, items, units, params)}
+    </div>
+  </details>`;
+}
+
+/**
+ * Render a paginated view: only one page is rendered to the DOM at a time.
+ * Navigation is handled by buttons that switch the visible page client-side.
+ */
+function renderPaginatedTrace(trace, items, units, params) {
+  const PAGE_SIZE = 50;
+  const totalPages = Math.ceil(trace.length / PAGE_SIZE);
+  const traceId = 'trace-' + Math.random().toString(36).substr(2, 9);
+
+  // Stash the trace data on window so the page navigation function can find it.
+  window.__gaTraces = window.__gaTraces || {};
+  window.__gaTraces[traceId] = { trace, items, units, params };
+
+  let html = `<div class="trace-pagination" data-trace-id="${traceId}">
+    <div class="trace-warn">
+      ⚠️ Run important : ${trace.length} générations.
+      Pour préserver la fluidité, l'affichage est paginé par lots de ${PAGE_SIZE}.
+      Vous pouvez aussi sauter directement à une génération précise.
+    </div>
+    <div class="trace-pager">
+      <span class="trace-pager-label">Page :</span>
+      <span class="trace-pager-buttons">`;
+  for (let p = 0; p < totalPages; p++) {
+    const fromGen = p * PAGE_SIZE + 1;
+    const toGen = Math.min((p + 1) * PAGE_SIZE, trace.length);
+    const activeCls = p === 0 ? ' active' : '';
+    html += `<button class="trace-page-btn${activeCls}" data-page="${p}" onclick="renderTracePage('${traceId}', ${p})">${fromGen}–${toGen}</button>`;
+  }
+  html += `</span>
+      <span class="trace-pager-label" style="margin-left: 16px;">Aller à la gén. :</span>
+      <input type="number" class="trace-jump-input" min="1" max="${trace.length}" placeholder="ex : 547" onkeydown="if(event.key==='Enter') jumpToGeneration('${traceId}', this.value)">
+      <button class="trace-page-btn" onclick="jumpToGeneration('${traceId}', this.previousElementSibling.value)">OK</button>
+    </div>
+    <div class="trace-page-content" id="${traceId}-content">${renderTracePageContent(traceId, 0)}</div>
+  </div>`;
+  return html;
+}
+
+/**
+ * Build the HTML for a specific page of generations.
+ * Called both during initial render and from the page navigation buttons.
+ */
+function renderTracePageContent(traceId, pageIdx) {
+  const data = window.__gaTraces && window.__gaTraces[traceId];
+  if (!data) return '<div class="trace-warn">Trace expirée.</div>';
+  const { trace, items, units, params } = data;
+  const PAGE_SIZE = 50;
+  const start = pageIdx * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, trace.length);
+  let html = '';
+  for (let i = start; i < end; i++) {
+    html += renderOneGeneration(trace[i], items, units, params, i, trace.length);
+  }
+  return html;
+}
+
+/* Globals exposed for inline event handlers in paginated trace */
+window.renderTracePage = function(traceId, pageIdx) {
+  const wrap = document.querySelector(`[data-trace-id="${traceId}"]`);
+  if (!wrap) return;
+  wrap.querySelectorAll('.trace-page-btn').forEach(b => b.classList.remove('active'));
+  const btn = wrap.querySelector(`.trace-page-btn[data-page="${pageIdx}"]`);
+  if (btn) btn.classList.add('active');
+  const content = document.getElementById(`${traceId}-content`);
+  if (content) content.innerHTML = renderTracePageContent(traceId, pageIdx);
+};
+
+window.jumpToGeneration = function(traceId, genStr) {
+  const gen = parseInt(genStr, 10);
+  if (!gen || isNaN(gen)) return;
+  const data = window.__gaTraces && window.__gaTraces[traceId];
+  if (!data) return;
+  const PAGE_SIZE = 50;
+  const pageIdx = Math.floor((gen - 1) / PAGE_SIZE);
+  window.renderTracePage(traceId, pageIdx);
+  // Then open the specific gen
+  setTimeout(() => {
+    const content = document.getElementById(`${traceId}-content`);
+    if (!content) return;
+    const blocks = content.querySelectorAll('.trace-gen');
+    const offsetInPage = (gen - 1) - pageIdx * PAGE_SIZE;
+    const target = blocks[offsetInPage];
+    if (target) {
+      target.open = true;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 50);
+};
+
+/**
+ * Render the evaluated population for one generation as a clean table.
+ */
+function renderPopulationTable(pop, items, units, bestEverCh) {
+  const wUnit = units.weightUnit ? ' ' + escapeHtml(units.weightUnit) : '';
+  const vUnit = units.valueUnit ? ' ' + escapeHtml(units.valueUnit) : '';
+  const wLabel = escapeHtml(units.weightLabel);
+  const vLabel = escapeHtml(units.valueLabel);
+
+  let html = `<div class="trace-section">
+    <div class="trace-section-title">Population évaluée (triée par fitness décroissante)</div>
+    <table class="trace-table">
+      <thead><tr>
+        <th>Rang</th>
+        <th>Chromosome</th>
+        <th class="num">${wLabel} total</th>
+        <th class="num">${vLabel} total</th>
+        <th class="num">Fitness</th>
+        <th>Statut</th>
+      </tr></thead><tbody>`;
+  pop.forEach((ind, rank) => {
+    const isBest = bestEverCh && JSON.stringify(ind.ch) === JSON.stringify(bestEverCh);
+    const validityCell = ind.valid
+      ? '<span class="trace-ok">valide</span>'
+      : `<span class="trace-bad">dépassement (fitness = 0)</span>`;
+    const bestMark = isBest ? ' <span class="trace-star">★</span>' : '';
+    html += `<tr>
+      <td class="num">${rank + 1}${bestMark}</td>
+      <td class="mono">[${ind.ch.join(', ')}]</td>
+      <td class="num">${formatWeight(ind.w)}${wUnit}</td>
+      <td class="num">${formatMoney(ind.v)}${vUnit}</td>
+      <td class="num"><strong>${formatMoney(ind.f)}</strong></td>
+      <td>${validityCell}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+/**
+ * Render the sequence of operations (elitism + breeding) that produced the next generation.
+ */
+function renderOperations(operations, items, units, params) {
+  const vUnit = units.valueUnit ? ' ' + escapeHtml(units.valueUnit) : '';
+  let html = `<div class="trace-section">
+    <div class="trace-section-title">Construction de la génération suivante</div>
+    <ol class="trace-ops">`;
+
+  let childCounter = 0;
+
+  for (const op of operations) {
+    if (op.type === 'elitism') {
+      childCounter++;
+      html += `<li class="trace-op trace-op-elitism">
+        <span class="trace-op-label">Élitisme (rang ${op.rank})</span> :
+        on copie tel quel le ${op.rank === 1 ? 'meilleur' : op.rank + 'ᵉ meilleur'} individu
+        <span class="mono">[${op.ch.join(', ')}]</span>
+        (fitness ${formatMoney(op.f)}${vUnit}) dans la nouvelle population.
+        <span class="trace-arrow">→ enfant ${childCounter}</span>
+      </li>`;
+    } else if (op.type === 'breed') {
+      // Tournament A
+      const tA = op.tournamentA;
+      const tA_winner = tA.winnerIdx === tA.candidateA.idx ? 'A' : 'B';
+      // Tournament B
+      const tB = op.tournamentB;
+      const tB_winner = tB.winnerIdx === tB.candidateA.idx ? 'A' : 'B';
+
+      html += `<li class="trace-op trace-op-breed">
+        <span class="trace-op-label">Reproduction</span>
+        <div class="trace-substep">
+          <strong>1. Sélection par tournoi (parent 1)</strong> : tirage de deux candidats au hasard
+          <ul>
+            <li>Candidat A (indice ${tA.candidateA.idx}) : <span class="mono">[${tA.candidateA.ch.join(', ')}]</span> — fitness ${formatMoney(tA.candidateA.f)}${vUnit}</li>
+            <li>Candidat B (indice ${tA.candidateB.idx}) : <span class="mono">[${tA.candidateB.ch.join(', ')}]</span> — fitness ${formatMoney(tA.candidateB.f)}${vUnit}</li>
+          </ul>
+          → vainqueur : <strong>${tA_winner}</strong> avec <span class="mono">[${tA.winner.join(', ')}]</span>
+        </div>
+        <div class="trace-substep">
+          <strong>2. Sélection par tournoi (parent 2)</strong>
+          <ul>
+            <li>Candidat A (indice ${tB.candidateA.idx}) : <span class="mono">[${tB.candidateA.ch.join(', ')}]</span> — fitness ${formatMoney(tB.candidateA.f)}${vUnit}</li>
+            <li>Candidat B (indice ${tB.candidateB.idx}) : <span class="mono">[${tB.candidateB.ch.join(', ')}]</span> — fitness ${formatMoney(tB.candidateB.f)}${vUnit}</li>
+          </ul>
+          → vainqueur : <strong>${tB_winner}</strong> avec <span class="mono">[${tB.winner.join(', ')}]</span>
+        </div>
+        <div class="trace-substep">
+          <strong>3. Croisement à un point</strong> :
+          ${op.crossover.note
+            ? `<em>${op.crossover.note}</em>`
+            : `point de coupure après le gène ${op.crossover.cut} (sur ${tA.winner.length} gènes)`}
+          <ul>
+            <li>Enfant 1 = début parent 1 + fin parent 2 = <span class="mono">[${op.children[0].ch.join(', ')}]</span></li>
+            <li>Enfant 2 = début parent 2 + fin parent 1 = <span class="mono">[${op.children[1].ch.join(', ')}]</span></li>
+          </ul>
+        </div>
+        <div class="trace-substep">
+          <strong>4. Mutation des enfants</strong> (taux : ${(params.mutRate * 100).toFixed(1)} %)
+          <ul>
+            <li>Enfant 1 : tirage ${op.children[0].mutation.roll} →
+              ${op.children[0].mutation.mutated
+                ? `<span class="trace-mut">muté</span> : gène ${op.children[0].mutation.gene} passe de ${op.children[0].mutation.before} à ${op.children[0].mutation.after}`
+                : 'pas de mutation'}
+              ${op.children[0].mutation.mutated ? `→ <span class="mono">[${op.children[0].ch.join(', ')}]</span>` : ''}
+            </li>
+            <li>Enfant 2 : tirage ${op.children[1].mutation.roll} →
+              ${op.children[1].mutation.mutated
+                ? `<span class="trace-mut">muté</span> : gène ${op.children[1].mutation.gene} passe de ${op.children[1].mutation.before} à ${op.children[1].mutation.after}`
+                : 'pas de mutation'}
+              ${op.children[1].mutation.mutated ? `→ <span class="mono">[${op.children[1].ch.join(', ')}]</span>` : ''}
+            </li>
+          </ul>
+        </div>
+        <div class="trace-substep">
+          <strong>5. Évaluation et insertion</strong> :
+          <ul>`;
+      const k1 = op.children[0].kept;
+      const k2 = op.children[1].kept;
+      if (k1) {
+        childCounter++;
+        html += `<li>Enfant 1 <span class="mono">[${op.children[0].ch.join(', ')}]</span> :
+          fitness = ${formatMoney(op.children[0].f)}${vUnit} → <span class="trace-arrow">conservé comme enfant ${childCounter}</span></li>`;
+      } else {
+        html += `<li>Enfant 1 : non conservé (population déjà pleine)</li>`;
+      }
+      if (k2) {
+        childCounter++;
+        html += `<li>Enfant 2 <span class="mono">[${op.children[1].ch.join(', ')}]</span> :
+          fitness = ${formatMoney(op.children[1].f)}${vUnit} → <span class="trace-arrow">conservé comme enfant ${childCounter}</span></li>`;
+      } else {
+        html += `<li>Enfant 2 : non conservé (population déjà pleine)</li>`;
+      }
+      html += `</ul></div>
+      </li>`;
+    }
+  }
+  html += '</ol></div>';
+  return html;
 }
 
 /* =====================================================
